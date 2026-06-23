@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLink - Gestão Inteligente de Lixo Eletrônico</title>
+    <!-- Link para ícones (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+  <header>
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-recycle"></i> EcoLink
+        </a>
+        
+        <!-- O Ícone do Menu Hambúrguer -->
+        <div class="menu-btn" id="menu-btn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sobre.html">O Problema</a></li>
+                <li><a href="mapa.html">Pontos de Coleta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ÁREA DE DESTAQUE COM IMAGEM (HERO) -->
+    <section class="hero">
+        <h1>Transformando consciência em ação urbana</h1>
+        <p>A plataforma digital que conecta cidadãos de Curitiba a pontos de coleta e iniciativas de gestão de resíduos eletrônicos.</p>
+        <a href="mapa.html" class="btn"><i class="fa-solid fa-map-location-dot"></i> Acessar Mapa de Coleta</a>
+    </section>
+
+    <!-- SEÇÃO DE VANTAGENS (CARDS) -->
+    <section class="content-section">
+        <h2 class="section-title">Por que usar o EcoLink?</h2>
+        <p class="section-subtitle">Nossa plataforma facilita o processo de logística reversa e apoia o ODS 11.</p>
+        
+        <div class="grid-cards">
+            <!-- Card 1 -->
+            <div class="card">
+                <i class="fa-solid fa-location-dot"></i>
+                <h3>Geolocalização</h3>
+                <p>Encontre Ecopontos e entidades parceiras (como a ABREE) próximos de você de forma rápida e precisa.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="card">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h3>Educação Ambiental</h3>
+                <p>Acesse guias e manuais sobre os impactos do lixo eletrônico na água e no solo se descartado incorretamente.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="card">
+                <i class="fa-solid fa-people-group"></i>
+                <h3>Participação Cidadã</h3>
+                <p>Junte-se a campanhas de arrecadação da comunidade e transforme o seu conhecimento em hábitos sustentáveis.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ COMPLETO -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fa-solid fa-leaf"></i> Sobre o EcoLink</h4>
+                <p>Projeto Integrador Extensionista 3 - Cidades e Comunidades Sustentáveis.<br>Desenvolvido no Centro Universitário UniOpet.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Equipa de Desenvolvimento</h4>
+                <p>Felipe Scheffer, Lincoln de Carvalho Pereira,<br>Victor Capeleto Plucenio, Yasmim Vilão Leite.</p>
+                <p><strong>Orientador:</strong> Prof. Thomires E. P. B. de Lima</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EcoLink Curitiba. Desenvolvido para fins académicos e de extensão.</p>
+        </div>
+    </footer>
+<!-- Script para o Menu Mobile funcionar -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            // Muda o ícone de hambúrguer para um "X" quando abre
+            if(navMenu.classList.contains('active')) {
+                menuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            }
+        });
+    </script>
+</body>
+</html>

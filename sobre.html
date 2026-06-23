@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLink - O Problema do E-Lixo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CABEÇALHO PADRÃO -->
+   <header>
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-recycle"></i> EcoLink
+        </a>
+        
+        <!-- O Ícone do Menu Hambúrguer -->
+        <div class="menu-btn" id="menu-btn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sobre.html">O Problema</a></li>
+                <li><a href="mapa.html">Pontos de Coleta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HEADER INTERNO DA PÁGINA -->
+    <section class="hero-internal">
+        <h1>O Cenário do Lixo Eletrônico</h1>
+        <p>Entenda por que o descarte de dispositivos tecnológicos se tornou um dos maiores desafios do século XXI.</p>
+    </section>
+
+    <!-- SEÇÃO DE ESTATÍSTICAS -->
+    <section class="content-section" style="background-color: var(--bg-color);">
+        <h2 class="section-title">Dados que Exigem Ação</h2>
+        <p class="section-subtitle">O ritmo de consumo tecnológico ultrapassou a nossa capacidade de gestão de resíduos.</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">62 Bilhões</div>
+                <div class="stat-desc">de quilos de lixo eletrônico (e-waste) gerados globalmente apenas no ano de 2022.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">22,3%</div>
+                <div class="stat-desc">foi a taxa global de reciclagem formal. A esmagadora maioria ainda vai para aterros sanitários.</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">20 Mil Ton</div>
+                <div class="stat-desc">é a estimativa de geração anual de resíduos eletrônicos apenas na cidade de Curitiba.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE IMPACTOS (TEXTO + IMAGEM CORRIGIDA) -->
+    <section class="content-section" style="background-color: var(--white);">
+        <h2 class="section-title">O Impacto do Descarte Irregular</h2>
+        
+        <div class="impact-flex">
+            <!-- A imagem abaixo foi corrigida com um link permanente focado em hardware e sustentabilidade -->
+            <div class="impact-image">
+                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Placas de circuito e lixo eletrônico amontoados" style="object-fit: cover; height: 100%;">
+            </div>
+            <div class="impact-text">
+                <p>Equipamentos como telemóveis, computadores, pilhas e baterias possuem componentes altamente poluentes. Quando descartados no lixo comum, os danos são silenciosos, mas irreversíveis:</p>
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-droplet"></i>
+                        <div>
+                            <strong>Contaminação de Lençóis Freáticos:</strong> Metais pesados como chumbo, mercúrio e cádmio infiltram-se no solo, envenenando as reservas de água subterrâneas.
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <div>
+                            <strong>Riscos à Saúde Pública:</strong> A exposição a essas toxinas está ligada a doenças neurológicas, problemas renais e respiratórios.
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <div>
+                            <strong>Desperdício Económico:</strong> O e-lixo contém metais preciosos (ouro, prata, cobre). Não reciclar significa perder milhões na chamada "mineração urbana".
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE NOTÍCIAS/ATUALIDADES -->
+    <section class="content-section" style="background-color: var(--bg-color);">
+        <h2 class="section-title">Atualidades & Informação</h2>
+        <p class="section-subtitle">Acompanhe o que está a ser discutido sobre a logística reversa no Brasil e no Mundo.</p>
+        
+        <div class="grid-cards">
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="news-img" alt="Reunião ONU">
+                <div class="news-content">
+                    <span class="news-date">Relatório Global da ONU</span>
+                    <h3>Geração de e-lixo cresce 5 vezes mais rápido que a reciclagem documentada</h3>
+                    <p class="stat-desc">O novo Monitor Global de E-waste alerta para uma crise de gestão, apontando a necessidade urgente de soluções digitais de rastreabilidade.</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="news-img" alt="Logística no Brasil">
+                <div class="news-content">
+                    <span class="news-date">Legislação Brasileira</span>
+                    <h3>Decreto nº 10.240 avança com metas de logística reversa de eletroeletrónicos</h3>
+                    <p class="stat-desc">O governo reforça a necessidade de infraestrutura coordenada entre o setor privado e a sociedade civil para ampliar pontos de recebimento.</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="news-img" alt="Curitiba Inteligente">
+                <div class="news-content">
+                    <span class="news-date">Cidades Inteligentes</span>
+                    <h3>Curitiba aposta em dados e engajamento cidadão para sustentabilidade urbana</h3>
+                    <p class="stat-desc">Plataformas que conectam a população a ecopontos, como o projeto EcoLink, são apontadas como o futuro para cumprir as metas do ODS 11.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ PADRÃO -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4><i class="fa-solid fa-leaf"></i> Sobre o EcoLink</h4>
+                <p>Projeto Integrador Extensionista 3 - Cidades e Comunidades Sustentáveis.<br>Desenvolvido no Centro Universitário UniOpet.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Equipa de Desenvolvimento</h4>
+                <p>Felipe Scheffer, Lincoln de Carvalho Pereira,<br>Victor Capeleto Plucenio, Yasmim Vilão Leite.</p>
+                <p><strong>Orientador:</strong> Prof. Thomires E. P. B. de Lima</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EcoLink Curitiba. Desenvolvido para fins académicos e de extensão.</p>
+        </div>
+    </footer>
+<!-- Script para o Menu Mobile funcionar -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            // Muda o ícone de hambúrguer para um "X" quando abre
+            if(navMenu.classList.contains('active')) {
+                menuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            }
+        });
+    </script>
+</body>
+</html>

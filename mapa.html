@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLink - Pontos de Coleta e Logística Reversa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Arquivos CSS e JS do Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <style>
+        .map-section {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 20px;
+            padding: 30px 5%;
+            height: calc(100vh - 120px);
+            min-height: 600px;
+        }
+
+        .sidebar-info {
+            background-color: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow-y: auto;
+        }
+
+        .sidebar-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .point-item {
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .point-item:hover {
+            border-color: var(--primary-color);
+        }
+
+        .point-item strong {
+            color: var(--secondary-color);
+            font-size: 1.05rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .point-contact {
+            margin-top: 10px;
+            background-color: var(--bg-color);
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .point-contact p {
+            margin-bottom: 5px;
+        }
+
+        .point-contact i {
+            color: var(--primary-color);
+            margin-right: 5px;
+            width: 15px; /* Alinha os ícones */
+            text-align: center;
+        }
+
+        /* Estilo para os Links Clicáveis */
+        .point-contact a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .point-contact a:hover {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .map-section {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 500px;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   <header>
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-recycle"></i> EcoLink
+        </a>
+        
+        <!-- O Ícone do Menu Hambúrguer -->
+        <div class="menu-btn" id="menu-btn">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sobre.html">O Problema</a></li>
+                <li><a href="mapa.html">Pontos de Coleta</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="map-section">
+        <!-- Barra Lateral de Informações -->
+        <section class="sidebar-info">
+            <h3>Locais e Empresas em Curitiba</h3>
+            <p style="margin-bottom: 15px; font-size: 0.85rem; color: #666;">Encontre empresas de Logística Reversa e pontos da rede ABREE / Green Eletron.</p>
+            
+            <!-- Empresa 1: Sete Ambiental -->
+            <div class="point-item">
+                <strong>Sete Ambiental - Logística Reversa</strong>
+                <p>Empresa especializada na manufatura reversa, descaracterização e reciclagem de eletrónicos e gestão de dados corporativos.</p>
+                <div class="point-contact">
+                    <p><i class="fa-solid fa-location-dot"></i> <a href="https://maps.google.com/?q=Rua+Prof.+Leônidas+Ferreira+da+Costa,+135+-+Parolin" target="_blank">Rua Prof. Leônidas Ferreira da Costa, 135 - Parolin</a></p>
+                    <p><i class="fa-solid fa-phone"></i> <a href="tel:+554130858389">(41) 3085-8389</a></p>
+                    <p><i class="fa-solid fa-globe"></i> <a href="https://seteambiental.com.br" target="_blank">seteambiental.com.br</a></p>
+                </div>
+            </div>
+            
+            <!-- Empresa 2: Rede Green Eletron (Ponto Casas Bahia) -->
+            <div class="point-item">
+                <strong>Coletor Green Eletron (Casas Bahia)</strong>
+                <p>Ponto de entrega voluntária da rede oficial para pequenos e médios aparelhos (pilhas, telemóveis, liquidificadores).</p>
+                <div class="point-contact">
+                    <p><i class="fa-solid fa-location-dot"></i> <a href="https://maps.google.com/?q=Rua+Marechal+Deodoro,+200+-+Centro" target="_blank">Rua Marechal Deodoro, 200 - Centro</a></p>
+                    <p><i class="fa-solid fa-phone"></i> <a href="tel:+554133207700">(41) 3320-7700</a> (Ramal Loja)</p>
+                    <p><i class="fa-solid fa-globe"></i> <a href="https://greeneletron.org.br/localizador" target="_blank">greeneletron.org.br/localizador</a></p>
+                </div>
+            </div>
+
+            <!-- Empresa 3: Programa EcoCidadão (Ecoponto) -->
+            <div class="point-item">
+                <strong>Ecoponto Municipal (Central ABREE)</strong>
+                <p>Parceria entre Prefeitura de Curitiba e associações do EcoCidadão para separação correta dos resíduos da população.</p>
+                <div class="point-contact">
+                    <p><i class="fa-solid fa-location-dot"></i> <a href="https://maps.google.com/?q=Viaduto+do+Capanema+-+Cristo+Rei,+Curitiba" target="_blank">Viaduto do Capanema - Cristo Rei</a></p>
+                    <p><i class="fa-solid fa-phone"></i> <a href="tel:156">156 (Central de Atendimento da Prefeitura)</a></p>
+                    <p><i class="fa-solid fa-globe"></i> <a href="https://www.curitiba.pr.gov.br/meioambiente" target="_blank">curitiba.pr.gov.br/meioambiente</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Container do Mapa Interativo -->
+        <div id="map"></div>
+    </main>
+
+    <!-- Script para carregar o Mapa Interativo -->
+    <script>
+        // Inicializa o mapa focado nas coordenadas centrais de Curitiba
+        const map = L.map('map').setView([-25.4372, -49.2700], 13);
+
+        // Adiciona as imagens do mapa vindas do OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(map);
+
+        // Marcador 1: Sete Ambiental (Parolin)
+        const marker1 = L.marker([-25.4578, -49.2665]).addTo(map);
+        marker1.bindPopup("<b>Sete Ambiental</b><br>Logística Reversa Profissional.<br>Rua Prof. Leônidas F. da Costa, 135");
+
+        // Marcador 2: Green Eletron (Marechal Deodoro - Centro)
+        const marker2 = L.marker([-25.4312, -49.2701]).addTo(map);
+        marker2.bindPopup("<b>Coletor Green Eletron</b><br>Descarte de pequenos eletrônicos e pilhas.<br>Rua Marechal Deodoro, 200");
+
+        // Marcador 3: Ecoponto Municipal Capanema
+        const marker3 = L.marker([-25.4372, -49.2568]).addTo(map);
+        marker3.bindPopup("<b>Ecoponto Capanema / EcoCidadão</b><br>Recepção de eletrônicos do cidadão curitibano.");
+    </script>
+<!-- Script para o Menu Mobile funcionar -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            // Muda o ícone de hambúrguer para um "X" quando abre
+            if(navMenu.classList.contains('active')) {
+                menuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            }
+        });
+    </script>
+</body>
+</html>
